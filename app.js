@@ -245,6 +245,11 @@ function highlight(text, term) {
   if (idx === -1) return safe;
   return safe.slice(0, idx) + '<mark>' + safe.slice(idx, idx + term.length) + '</mark>' + safe.slice(idx + term.length);
 }
+function autoGrow(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = Math.max(el.scrollHeight, 30) + 'px';
+}
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -458,6 +463,7 @@ function renderChecklist(c) {
   const sortMode = STATE.sortBy[c.key] || 'default';
   content.innerHTML = sections.map((s, idx) => sectionHtml(c, s, idx, sections.length, sortMode)).join('');
   applyFilters();
+  content.querySelectorAll('.remarks-input').forEach(autoGrow);
   if (window.__focusNewItem) {
     const btn = content.querySelector(`[data-action="start-edit"][data-field="text"][data-item="${window.__focusNewItem}"]`);
     if (btn) enterEditMode(btn);
@@ -497,7 +503,7 @@ function itemHtml(item, checklist) {
   const customColsHtml = customCols.map(col => `
       <div class="custom-col">
         <label>${escapeHtml(col.label)}</label>
-        <input type="text" class="remarks-input" data-action="custom-col" data-item="${item.id}" data-col="${escapeHtml(col.key)}" value="${escapeHtml(getCustomValue(item, col.key))}">
+        <textarea class="remarks-input" rows="1" data-action="custom-col" data-item="${item.id}" data-col="${escapeHtml(col.key)}">${escapeHtml(getCustomValue(item, col.key))}</textarea>
       </div>`).join('');
   const assertHtml = showAssertions ? `<div class="assert-row">${ASSERT_KEYS.map(k => `<button type="button" class="assert-btn ${assertions[k] ? 'on' : ''}" data-action="toggle-assert" data-item="${item.id}" data-key="${k}" title="${ASSERT_LABELS[k]}">${k}</button>`).join('')}</div>` : '';
   const searchable = [item.no, item.tag, text, reference, Object.values(item.meta || {}).join(' ')].join(' ').toLowerCase();
@@ -526,7 +532,7 @@ function itemHtml(item, checklist) {
       <select class="status-select" data-action="status" data-item="${item.id}" data-status="${st.status}">
         ${STATUS_OPTIONS.map(o => `<option value="${o}" ${o===st.status?'selected':''}>${o}</option>`).join('')}
       </select>
-      <input type="text" class="remarks-input" placeholder="Remarks — what you did, or what's blocking it…" value="${escapeHtml(st.remarks)}" data-action="remarks" data-item="${item.id}">
+      <textarea class="remarks-input" rows="1" placeholder="Remarks — what you did, or what's blocking it…" data-action="remarks" data-item="${item.id}">${escapeHtml(st.remarks)}</textarea>
     </div>
   </div>`;
 }
@@ -1158,6 +1164,7 @@ function bindContentEvents() {
   content.addEventListener('input', e => {
     const inp = e.target.closest('[data-action="remarks"]');
     if (inp) {
+      autoGrow(inp);
       clearTimeout(remarksTimer);
       const item = findItemById(inp.getAttribute('data-item'));
       remarksTimer = setTimeout(() => setItemState(item, { remarks: inp.value }), 250);
@@ -1165,6 +1172,7 @@ function bindContentEvents() {
     }
     const colInp = e.target.closest('[data-action="custom-col"]');
     if (colInp) {
+      autoGrow(colInp);
       clearTimeout(remarksTimer);
       const item = findItemById(colInp.getAttribute('data-item'));
       const col = colInp.getAttribute('data-col');

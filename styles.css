@@ -302,7 +302,10 @@ a{color:var(--accent-ink);}
 .status-select[data-status="NA"]{color:var(--muted);}
 .remarks-input{
   font-size:12.5px; padding:6px 8px; border-radius:7px; border:1px solid var(--rule-strong); background:#fff;
+  font-family:inherit; width:100%; resize:none; overflow:hidden; line-height:1.4;
+  min-height:30px; display:block; box-sizing:border-box; white-space:pre-wrap; word-break:break-word;
 }
+.remarks-input:focus{border-color:var(--accent);}
 
 .reference-pop{
   display:none;
@@ -413,7 +416,7 @@ a{color:var(--accent-ink);}
 
 .custom-col{margin-top:7px;}
 .custom-col label{display:block; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:3px;}
-.custom-col input{width:100%; max-width:320px;}
+.custom-col textarea{width:100%; max-width:320px;}
 
 .add-item-row{padding:10px 18px;}
 .add-item-row .btn{font-size:12.5px; padding:5px 10px;}
