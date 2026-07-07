@@ -57,7 +57,7 @@
        "reference": "",
        "meta": {},
        "defaultStatus": "Open",
-       "defaultRemarks": "Retiring Auditor"
+       "defaultRemarks": ""
       },
       {
        "id": "appt-5",
@@ -68,7 +68,7 @@
        "meta": {
         "To be signed by MSKA": "Yes"
        },
-       "defaultStatus": "Closed",
+       "defaultStatus": "Open",
        "defaultRemarks": ""
       },
       {
@@ -80,7 +80,7 @@
        "meta": {
         "To be signed by Client": "Yes"
        },
-       "defaultStatus": "Closed",
+       "defaultStatus": "Open",
        "defaultRemarks": ""
       },
       {
@@ -116,7 +116,7 @@
        "meta": {
         "To be signed by Client": "Yes"
        },
-       "defaultStatus": "Closed",
+       "defaultStatus": "Open",
        "defaultRemarks": ""
       },
       {
@@ -141,8 +141,8 @@
        "meta": {
         "To be signed by MSKA": "Yes"
        },
-       "defaultStatus": "NA",
-       "defaultRemarks": "This is First Year of Audit- Appointed in Rotation of Auditors"
+       "defaultStatus": "Open",
+       "defaultRemarks": ""
       },
       {
        "id": "appt-12",
@@ -153,8 +153,8 @@
        "meta": {
         "To be signed by Client": "Yes"
        },
-       "defaultStatus": "NA",
-       "defaultRemarks": "This is First Year of Audit- Appointed in Rotation of Auditors"
+       "defaultStatus": "Open",
+       "defaultRemarks": ""
       },
       {
        "id": "appt-13",
@@ -4172,9 +4172,7 @@
        "tag": "",
        "text": "1) Trace opening balance of Gross block,accumulated depreciation & Net block from the Previous year signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Okay"
-       }
+       "meta": {}
       },
       {
        "id": "proc-507",
@@ -4182,9 +4180,7 @@
        "tag": "",
        "text": "2) Obtain &Verify Fixed Asset Register for all the assets as on March-23 and map with financial stements.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to recv FS"
-       }
+       "meta": {}
       },
       {
        "id": "proc-508",
@@ -4192,9 +4188,7 @@
        "tag": "",
        "text": "3) Verify current year addition & deletion on sample basis.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "TOC documentation is pending"
-       }
+       "meta": {}
       },
       {
        "id": "proc-509",
@@ -4202,9 +4196,7 @@
        "tag": "",
        "text": "4) Recompute depreciation and amortisation charges for the Current year.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-510",
@@ -4212,9 +4204,7 @@
        "tag": "",
        "text": "5) Check with the accounting policies for Depreciation rate on PPE and Amortization rate of Intangible.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-511",
@@ -4222,9 +4212,7 @@
        "tag": "",
        "text": "6) Verify the Depreciation rates adopted by the company and useful life as per the Schedule II  of Company's Act. 2013.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-512",
@@ -4232,9 +4220,7 @@
        "tag": "",
        "text": "7) Obtain and Check the Management's work sheet on Assessment of Impairment of Assets for the year ended March 23.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to be receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-513",
@@ -4242,9 +4228,7 @@
        "tag": "",
        "text": "8) obtain & verify Physical Verification report of property,plant and equipment.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Obtained"
-       }
+       "meta": {}
       },
       {
        "id": "proc-514",
@@ -4252,9 +4236,7 @@
        "tag": "",
        "text": "12) Trace the opening balance of Capital work-in-progress with the previous year signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-515",
@@ -4262,9 +4244,7 @@
        "tag": "",
        "text": "13) Obtain & verify the movement  of capital work-in-progress in the current year.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-516",
@@ -4272,9 +4252,7 @@
        "tag": "",
        "text": "14) Verify the documents of capital work in progress additions during the year.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-517",
@@ -4295,9 +4273,7 @@
        "tag": "",
        "text": "1) Verify opening balance of Investment from previous year signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-519",
@@ -4305,9 +4281,7 @@
        "tag": "",
        "text": "2)  Obtain the listing of the Investments and match the same with the TB",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-520",
@@ -4315,9 +4289,7 @@
        "tag": "",
        "text": "3) obtain the movement of the investments and match the movements with the financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "No movement"
-       }
+       "meta": {}
       },
       {
        "id": "proc-521",
@@ -4325,9 +4297,7 @@
        "tag": "",
        "text": "4) Verify the investments which were made during the year and match the same with PAS-3 return.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "No movement"
-       }
+       "meta": {}
       },
       {
        "id": "proc-522",
@@ -4335,9 +4305,7 @@
        "tag": "",
        "text": "5) Pergorm alternative procedure to  trace the investment figures during the year with the  share capital (or) debentures financial statements of subsidiaries.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to Receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-523",
@@ -4345,9 +4313,7 @@
        "tag": "",
        "text": "6) Obtain Demat Forms and matched the closing balances  with the Financial statements.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to Receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-524",
@@ -4355,9 +4321,7 @@
        "tag": "",
        "text": "7) Verify the closing Balances of investments with subsidiaries financial stement's Sharecapital or Debentures.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to Receive"
-       }
+       "meta": {}
       }
      ]
     },
@@ -4370,9 +4334,7 @@
        "tag": "",
        "text": "1) Verify Security deposit agreements with the parties.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-526",
@@ -4380,9 +4342,7 @@
        "tag": "",
        "text": "2) Trace the  security deposit amount with the  Bank Statement.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-527",
@@ -4390,9 +4350,7 @@
        "tag": "",
        "text": "3) Verify whether security deposits are interest free  or interest bearing security deposits",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Interest free"
-       }
+       "meta": {}
       },
       {
        "id": "proc-528",
@@ -4400,9 +4358,7 @@
        "tag": "",
        "text": "4) Verify whether secuirty deposist are Refundable or Non-refundable.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Refudable"
-       }
+       "meta": {}
       },
       {
        "id": "proc-529",
@@ -4410,9 +4366,7 @@
        "tag": "",
        "text": "5)Verify  Classification of Security deposits.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Fs yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-530",
@@ -4420,9 +4374,7 @@
        "tag": "",
        "text": "6) Verify the groupings of Security Deposits.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Fs yet to receive"
-       }
+       "meta": {}
       }
      ]
     },
@@ -4435,9 +4387,7 @@
        "tag": "",
        "text": "Prepare a summary of Agreements",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-532",
@@ -4445,9 +4395,7 @@
        "tag": "",
        "text": "Prepare the LE workings & verify it with client workings",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-533",
@@ -4455,9 +4403,7 @@
        "tag": "",
        "text": "Trace it FS",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Fs yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-534",
@@ -4473,9 +4419,7 @@
        "tag": "",
        "text": "1) Obtain the listing of trade receivables and matched the closing balances with the TB.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Closed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-536",
@@ -4483,9 +4427,7 @@
        "tag": "",
        "text": "2) Obtain the direct confirmation from the major parties for the balances as part of External Confirmations.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "open"
-       }
+       "meta": {}
       },
       {
        "id": "proc-537",
@@ -4493,9 +4435,7 @@
        "tag": "",
        "text": "3) Perform alternative procedure in case of direct confirmation not received.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "open"
-       }
+       "meta": {}
       },
       {
        "id": "proc-538",
@@ -4511,9 +4451,7 @@
        "tag": "",
        "text": "5) Obtain the ageing of the trade receivables and discusse with the management for the long outstanding parties if any found.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Found and Yet to be discussed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-540",
@@ -4521,9 +4459,7 @@
        "tag": "",
        "text": "6) Verify the opening balance of trade receivables with the previous year signed finamncials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Closed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-541",
@@ -4531,9 +4467,7 @@
        "tag": "",
        "text": "7) FEMA Compliance check for receipt of TR with 9 months from the date of Invoice",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Non- Compliance"
-       }
+       "meta": {}
       },
       {
        "id": "proc-542",
@@ -4541,9 +4475,7 @@
        "tag": "",
        "text": "8) Verify the Foreign recbl's are recognised @ closing rate as per AS 11",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Closed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-543",
@@ -4551,9 +4483,7 @@
        "tag": "",
        "text": "9) Obtain FIRC Copies & trace it Ledger.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "open, Received till 31.3.2023"
-       }
+       "meta": {}
       }
      ]
     },
@@ -4566,9 +4496,7 @@
        "tag": "",
        "text": "1) Verify Opening balance of cash & bank with previous year signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yes"
-       }
+       "meta": {}
       },
       {
        "id": "proc-545",
@@ -4576,9 +4504,7 @@
        "tag": "",
        "text": "2) Verify receipt & payments of bank payments with bank statement on sample basis.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Samples rolled out, documenting"
-       }
+       "meta": {}
       },
       {
        "id": "proc-546",
@@ -4586,9 +4512,7 @@
        "tag": "",
        "text": "3) Obtain the List of Bank accounts during financial year 22-23.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yes"
-       }
+       "meta": {}
       },
       {
        "id": "proc-547",
@@ -4596,9 +4520,7 @@
        "tag": "",
        "text": "4) Obtain bank reconciliation statements.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-548",
@@ -4606,9 +4528,7 @@
        "tag": "",
        "text": "5) Obtain direct Balance Confirmation from bankers.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Confimrations rolled out, yet to receive for 2 banks"
-       }
+       "meta": {}
       },
       {
        "id": "proc-549",
@@ -4616,9 +4536,7 @@
        "tag": "",
        "text": "6) Document the balance confirmations as they were received.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yes"
-       }
+       "meta": {}
       },
       {
        "id": "proc-550",
@@ -4626,9 +4544,7 @@
        "tag": "",
        "text": "7) Verify the Classification of deposits in cash and cash equivalents.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yes"
-       }
+       "meta": {}
       },
       {
        "id": "proc-551",
@@ -4636,9 +4552,7 @@
        "tag": "",
        "text": "8) Obtain Bank statements for the financial statement 22-23, verify the name of the Company",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Obtained all bank statements-2 accounts of yes bank are in the name of LLP"
-       }
+       "meta": {}
       },
       {
        "id": "proc-552",
@@ -4646,9 +4560,7 @@
        "tag": "",
        "text": "9) Perform Variance analysis for major variances.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be performed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-553",
@@ -4656,9 +4568,7 @@
        "tag": "",
        "text": "10) Verify the movement of cash and bank balances with the GL dump.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be performed"
-       }
+       "meta": {}
       }
      ]
     },
@@ -4671,9 +4581,7 @@
        "tag": "",
        "text": "1) Obtain & Verify Principal and Interest amounts of MMD and FD's from the Bank Statements.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-555",
@@ -4734,9 +4642,7 @@
        "tag": "",
        "text": "1) Verify Opening balance Of ICD and CCD from PY signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-562",
@@ -4744,9 +4650,7 @@
        "tag": "",
        "text": "2) Verify the ICD movement from ledger dump.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "ICD has been given only to Call health in current year-18000000"
-       }
+       "meta": {}
       },
       {
        "id": "proc-563",
@@ -4754,9 +4658,7 @@
        "tag": "",
        "text": "3) Obtain & verify ICD agreements and prepare gist of each agreement.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Agreements to be received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-564",
@@ -4764,9 +4666,7 @@
        "tag": "",
        "text": "4) Checked for Compliances and conditions  of Section 186 of Companies Act,2013 relating to ICD.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-565",
@@ -4774,9 +4674,7 @@
        "tag": "",
        "text": "5) Obtain & Verify ICD Interest workings for the FY 22-23.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be received from client"
-       }
+       "meta": {}
       },
       {
        "id": "proc-566",
@@ -4784,9 +4682,7 @@
        "tag": "",
        "text": "Obtain Rule 11 e confirmation from the parties",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Confirmations yet to be rolled out"
-       }
+       "meta": {}
       },
       {
        "id": "proc-567",
@@ -4794,9 +4690,7 @@
        "tag": "",
        "text": "Obtain Balance confirmation from the parties",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Confirmations yet to be rolled out"
-       }
+       "meta": {}
       }
      ]
     },
@@ -4841,9 +4735,7 @@
        "tag": "",
        "text": "3) Obtain & verify ICD and CCD Interest accrued but not due from client",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "."
-       }
+       "meta": {}
       }
      ]
     },
@@ -4856,9 +4748,7 @@
        "tag": "",
        "text": "1) Verify Opening Balances of balances with government authorities with the previous year signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-574",
@@ -4866,9 +4756,7 @@
        "tag": "",
        "text": "2) Obtain form 26AS for AY 2022-23 and verify the TDS receivable as per 26AS and books.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-575",
@@ -4876,9 +4764,7 @@
        "tag": "",
        "text": "3) Obtain Reconciliation the Input  GST credit with the GST Returns and books.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-576",
@@ -4886,9 +4772,7 @@
        "tag": "",
        "text": "Obtain & verify GST Refund Applications filed, order recd",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-577",
@@ -4896,9 +4780,7 @@
        "tag": "",
        "text": "Trace the GST Refund to Bank Statements",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-578",
@@ -4906,9 +4788,7 @@
        "tag": "",
        "text": "Check the period Validity of GST ITC in Books that can be carry forward/ take GST consultant opinion",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       }
      ]
     },
@@ -4966,9 +4846,7 @@
        "tag": "",
        "text": "1).Trace opening balance with the PY signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-585",
@@ -4976,9 +4854,7 @@
        "tag": "",
        "text": "2). Verify the authorised, subscribed & paid up capital with MCA web site.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified"
-       }
+       "meta": {}
       }
      ]
     },
@@ -4991,9 +4867,7 @@
        "tag": "",
        "text": "1). Trace opening balance with the PY signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified"
-       }
+       "meta": {}
       }
      ]
     },
@@ -5006,9 +4880,7 @@
        "tag": "",
        "text": "1) Trace the opening balance of ESOP from the PY signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-588",
@@ -5016,9 +4888,7 @@
        "tag": "",
        "text": "Verify the Resolution passed for Cancellation of ESOP Plan",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-589",
@@ -5026,9 +4896,7 @@
        "tag": "",
        "text": "Obtain & verify the consent given by Ees agreeing the cancellation",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-590",
@@ -5036,9 +4904,7 @@
        "tag": "",
        "text": "Obtain & verify the draft compensation letter to be given the Eees in CFY, & see its impact if any on the CY.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-591",
@@ -5046,9 +4912,7 @@
        "tag": "",
        "text": "Verify the ESOP Cancellation entry & its impact on Credit note to be raised in BCPL",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified"
-       }
+       "meta": {}
       }
      ]
     },
@@ -5061,9 +4925,7 @@
        "tag": "",
        "text": "1.Trace the opening balances with  the PY signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-593",
@@ -5071,9 +4933,7 @@
        "tag": "",
        "text": "2. Verify the loan agreements for the fresh loan taken, expried agreements during the year and document the same covering Terms, Validity, Amount, Interest, Security etc,.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Agreements are yet to be received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-594",
@@ -5081,9 +4941,7 @@
        "tag": "",
        "text": "3. Obtain the repayment schedules and trace the repayments has been done as per the schedule & Payments made has to be trace with the bank statement.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Repayment schedule for payments made to parties other than trusts has to be obtained and to be verified with agreements whether the terms of repayment are complied or not."
-       }
+       "meta": {}
       },
       {
        "id": "proc-595",
@@ -5091,9 +4949,7 @@
        "tag": "",
        "text": "4. Check the workings of the Current maturity of long term borrowings from the repayment schedule of the loans and check the classification too.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Most of the secured and unsecured loans are with the tenure of 1 year.CN's and NCD's are for a long term period and to be discussed with client whether any of the parties are willing to demand the payment"
-       }
+       "meta": {}
       },
       {
        "id": "proc-596",
@@ -5101,9 +4957,7 @@
        "tag": "",
        "text": "5. Calculate the interest expenses  and validate with the GL",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-597",
@@ -5111,9 +4965,7 @@
        "tag": "",
        "text": "7. Identify the defaults in  interest payment and principal repayments, if any",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified once agreements are received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-598",
@@ -5121,9 +4973,7 @@
        "tag": "",
        "text": "8. Obtain the lender confirmations and mapped with the loan outstanding amount.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Confirmations are being rolled out"
-       }
+       "meta": {}
       },
       {
        "id": "proc-599",
@@ -5131,9 +4981,7 @@
        "tag": "",
        "text": "9. Verify the secretarial compliances and update the check list.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-600",
@@ -5141,9 +4989,7 @@
        "tag": "",
        "text": "10.Verify the CARO requirements and prepare the CARO Check list",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-601",
@@ -5151,9 +4997,7 @@
        "tag": "",
        "text": "11. Verify the charge creation documents and obtain the documents of charge registered with the ROC",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Charge creation documents against secured loans to be received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-602",
@@ -5161,9 +5005,7 @@
        "tag": "",
        "text": "12. Document the security information's and guarantors.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Charge creation documents against secured loans to be received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-603",
@@ -5200,9 +5042,7 @@
        "tag": "",
        "text": "1. Calculation of Int as per Liquidity & Coupon Rate - (Incrimental Int effect)  to be disclosed in FS",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Calculated"
-       }
+       "meta": {}
       },
       {
        "id": "proc-607",
@@ -5210,9 +5050,7 @@
        "tag": "",
        "text": "2. Confirmation from them that they are not going to demand the Interest accrued.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be recived"
-       }
+       "meta": {}
       },
       {
        "id": "proc-608",
@@ -5220,9 +5058,7 @@
        "tag": "",
        "text": "5. Rule 11 e Compliance related confirmation to the lenders",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be recived"
-       }
+       "meta": {}
       },
       {
        "id": "proc-609",
@@ -5238,9 +5074,7 @@
        "tag": "",
        "text": "1. Obtain the NCD agreement and verify the terms and conditions",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-611",
@@ -5248,9 +5082,7 @@
        "tag": "",
        "text": "2. Identify the number of NCDs issued, its face value and premium amount if any",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified with private placement offer and PAS-4"
-       }
+       "meta": {}
       },
       {
        "id": "proc-612",
@@ -5258,9 +5090,7 @@
        "tag": "",
        "text": "3. Obtain the BENPOS as on 31.3.23 and also obtain the Independent confirmation",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-613",
@@ -5268,9 +5098,7 @@
        "tag": "",
        "text": "4. Verify the interest workings map with the GL",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-614",
@@ -5302,9 +5130,7 @@
        "tag": "",
        "text": "1. Valuation Report for issue of Debentures, if any.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-618",
@@ -5312,9 +5138,7 @@
        "tag": "",
        "text": "2. Private placement offer cum application letter.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-619",
@@ -5322,9 +5146,7 @@
        "tag": "",
        "text": "3. Notice of general meeting along with the explanatory statement of special resolution.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-620",
@@ -5332,9 +5154,7 @@
        "tag": "",
        "text": "4. Records of private placement offers in form PAS-5.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-621",
@@ -5342,9 +5162,7 @@
        "tag": "",
        "text": "5. Application form along with subscription money from all the proposed investors.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-622",
@@ -5352,9 +5170,7 @@
        "tag": "",
        "text": "6. List of allottees containing full name, address, PAN and e-mail ID, class of security, date of allotment and number of securities held, nominal value and amount paid on such securities Other external reports.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Received-Specified in PAS-4"
-       }
+       "meta": {}
       }
      ]
     },
@@ -5367,9 +5183,7 @@
        "tag": "",
        "text": "Obtain & verify Ageing, reasons for long o/sg bals",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Obtained"
-       }
+       "meta": {}
       },
       {
        "id": "proc-624",
@@ -5377,9 +5191,7 @@
        "tag": "",
        "text": "Obtain Confirmation on sample basis & document",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Confirmations are rolled out, yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-625",
@@ -5387,9 +5199,7 @@
        "tag": "",
        "text": "Obtaion the list of MSME Vendors, take the sample certificates",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-626",
@@ -5397,9 +5207,7 @@
        "tag": "",
        "text": "Obtain & verify MSME Interest workings if any to be provided",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-627",
@@ -5407,9 +5215,7 @@
        "tag": "",
        "text": "Verify the MSME Disclosures & TP Ageing",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-628",
@@ -5417,9 +5223,7 @@
        "tag": "",
        "text": "Obtain & Verify MSME Returns",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       }
      ]
     },
@@ -5432,9 +5236,7 @@
        "tag": "",
        "text": "1) Trace the employee benefit obligation opening balance with PY signed financials.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yes"
-       }
+       "meta": {}
       },
       {
        "id": "proc-630",
@@ -5442,9 +5244,7 @@
        "tag": "",
        "text": "2) Obtain and verify actuary Report for employee benefit obligation as on 31st March 2023 and classification of the same.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Entry to be passed"
-       }
+       "meta": {}
       }
      ]
     },
@@ -5465,9 +5265,7 @@
        "tag": "",
        "text": "2) Verify the payment of  TDS payable as on March 31, 2023 with the challans paid.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-633",
@@ -5475,9 +5273,7 @@
        "tag": "",
        "text": "3) Obtain TDS quarterly returns and verify if there is any difference between return filed and amount paid as per challan.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-634",
@@ -5485,9 +5281,7 @@
        "tag": "",
        "text": "4) Verify the TDS Returns and Date of Filings.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-635",
@@ -5495,9 +5289,7 @@
        "tag": "",
        "text": "5)Verify Subsequent payments of EPF, Professional tax balance payable as on March 31, 2023.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-636",
@@ -5505,9 +5297,7 @@
        "tag": "",
        "text": "6)Verify the  GST Payables  with the returns filed by the company.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Yet to receive"
-       }
+       "meta": {}
       }
      ]
     },
@@ -5520,9 +5310,7 @@
        "tag": "",
        "text": "1) Obtain the listing of the revenue and match with TB.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "open, overall matched"
-       }
+       "meta": {}
       },
       {
        "id": "proc-638",
@@ -5530,9 +5318,7 @@
        "tag": "",
        "text": "4) Verify the markup rates are as per the prevailing rates in the market.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Closed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-639",
@@ -5540,9 +5326,7 @@
        "tag": "",
        "text": "7) Traced the Revenue Receipts from Bank Statements & FIRC Copies",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "closed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-640",
@@ -5550,9 +5334,7 @@
        "tag": "",
        "text": "Verify the Softex forms filed by the company",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified the received softex forms"
-       }
+       "meta": {}
       },
       {
        "id": "proc-641",
@@ -5560,9 +5342,7 @@
        "tag": "",
        "text": "Verify the Revenue with GST Returns",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "open"
-       }
+       "meta": {}
       },
       {
        "id": "proc-642",
@@ -5570,9 +5350,7 @@
        "tag": "",
        "text": "8)Vouch the transactions on samples basis.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "closed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-643",
@@ -5580,9 +5358,7 @@
        "tag": "",
        "text": "9)Verify the unbilled revenue and reversals of unbilled revenue on billing of Actual Invoices.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Closed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-644",
@@ -5590,9 +5366,7 @@
        "tag": "",
        "text": "10)Verify the Groupings of Revenue",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Closed"
-       }
+       "meta": {}
       }
      ]
     },
@@ -5605,9 +5379,7 @@
        "tag": "",
        "text": "1) Obtain salary register for 12 months & verify the same.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "closed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-646",
@@ -5615,9 +5387,7 @@
        "tag": "",
        "text": "2) Verify documents related to joinees,continuing & Resignees on sample basis.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "joinees closed"
-       }
+       "meta": {}
       },
       {
        "id": "proc-647",
@@ -5625,9 +5395,7 @@
        "tag": "",
        "text": "3) Obtain & Verify Professional Tax & PF challans.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Closed, PF differences reasons to be provided by client"
-       }
+       "meta": {}
       },
       {
        "id": "proc-648",
@@ -5635,9 +5403,7 @@
        "tag": "",
        "text": "4) Obtain Head count reconciliation & pay out reconciliation.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Some diff. requested for opening head count, yet to receive"
-       }
+       "meta": {}
       },
       {
        "id": "proc-649",
@@ -5645,9 +5411,7 @@
        "tag": "",
        "text": "5) Obtain Gratuity & Leave encashment actuary Report & verify the data sent to actuary",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "partly done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-650",
@@ -5655,9 +5419,7 @@
        "tag": "",
        "text": "6) Obtain & verify reconciliation of Salary register with GL.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done. Consultants reco. Pending"
-       }
+       "meta": {}
       },
       {
        "id": "proc-651",
@@ -5673,9 +5435,7 @@
        "tag": "",
        "text": "Perform Cutt off & ensure completeness",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done, Entry is yet to be passed"
-       }
+       "meta": {}
       }
      ]
     },
@@ -5688,9 +5448,7 @@
        "tag": "",
        "text": "1) Obtain the list of expenses from client mapped with TB.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-654",
@@ -5698,9 +5456,7 @@
        "tag": "",
        "text": "2) Verify the expenses on sample basis and documented the same.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done, toc documentation is pending"
-       }
+       "meta": {}
       },
       {
        "id": "proc-655",
@@ -5708,9 +5464,7 @@
        "tag": "",
        "text": "3) Obtain the rental agreements and summarize the same.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-656",
@@ -5718,9 +5472,7 @@
        "tag": "",
        "text": "4) Perform Variance analysis for major variances.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-657",
@@ -5728,9 +5480,7 @@
        "tag": "",
        "text": "5) Document the Purpose of material expenses.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-658",
@@ -5738,9 +5488,7 @@
        "tag": "",
        "text": "6) Verify the classification of expenses on sample basis.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-659",
@@ -5748,9 +5496,7 @@
        "tag": "",
        "text": "7) Verify the movement of current year expense with GL Dump.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Done"
-       }
+       "meta": {}
       },
       {
        "id": "proc-660",
@@ -5808,9 +5554,7 @@
        "tag": "",
        "text": "1.Calculate the interest expenses and validate with the GL",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Interest expense and TDS reco has been done and no material misstaements has been found"
-       }
+       "meta": {}
       },
       {
        "id": "proc-666",
@@ -5818,9 +5562,7 @@
        "tag": "",
        "text": "2. Interest rate is verify from the loan agreements/ sanction letters",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Agreements are yet to be received from the client"
-       }
+       "meta": {}
       },
       {
        "id": "proc-667",
@@ -5828,9 +5570,7 @@
        "tag": "",
        "text": "6. Verify the TDS  deductions on interest and its payments.",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "To be verified-TDS challans not yet received"
-       }
+       "meta": {}
       },
       {
        "id": "proc-668",
@@ -5838,9 +5578,7 @@
        "tag": "",
        "text": "Perform Cutt off & ensure completeness",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Ensured \n-completeness of recording the interest expense and TDS expense"
-       }
+       "meta": {}
       }
      ]
     },
@@ -5853,9 +5591,7 @@
        "tag": "",
        "text": "Obtain & verify Interest Income on Loans given to corporates",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-670",
@@ -5863,9 +5599,7 @@
        "tag": "",
        "text": "Obtain & Verify Interest on FD from Form 26AS & FD Statements/FD Int Certificate",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified"
-       }
+       "meta": {}
       },
       {
        "id": "proc-671",
@@ -5873,9 +5607,7 @@
        "tag": "",
        "text": "Obtain & verify Forex Gain / Loss",
        "reference": "",
-       "meta": {
-        "Example note (from source workbook)": "Verified"
-       }
+       "meta": {}
       }
      ]
     }

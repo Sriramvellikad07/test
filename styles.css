@@ -426,8 +426,17 @@ a{color:var(--accent-ink);}
   padding:10px 14px; margin-bottom:8px; cursor:pointer; transition:border-color .12s ease;
 }
 .global-result:hover{border-color:var(--accent);}
-.gr-path{font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--amber); margin-bottom:3px;}
+.gr-path{font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--amber); margin-bottom:3px; display:flex; align-items:center; gap:8px;}
 .gr-text{font-size:13.5px; color:var(--text);}
+.gr-remark{font-size:12.5px; color:var(--muted); margin-top:5px; font-style:italic;}
+.flag-status{
+  font-size:10px; text-transform:none; letter-spacing:0; font-weight:600; padding:1px 8px; border-radius:99px;
+  background:#E7E1D2; color:var(--muted);
+}
+.flag-status-InProgress{background:#DCE6F5; color:var(--focus);}
+.flag-status-Done{background:#DCEEE8; color:var(--accent-ink);}
+.flag-status-NA{background:#E7E1D2; color:var(--muted);}
+.flag-status-Open{background:var(--amber-bg); color:var(--amber);}
 
 /* ---------- Guide / doc pages ---------- */
 .doc-page{

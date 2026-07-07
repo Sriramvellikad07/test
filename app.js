@@ -275,6 +275,8 @@ function renderSidebar() {
   const mainKeys = MAIN_KEYS, libKeys = LIB_KEYS, refKeys = REF_KEYS;
 
   navDashboard.innerHTML = `<li class="nav-tab util" data-page="dashboard"><span class="tab-label">📊 Dashboard</span></li>
+    <li class="nav-tab util" data-page="libdash"><span class="tab-label">📚 Library Dashboard</span></li>
+    <li class="nav-tab util" data-page="flagged"><span class="tab-label">🚩 Flagged Items</span></li>
     <li class="nav-tab util" data-page="search"><span class="tab-label">🔎 Search everywhere</span></li>`;
   navChecklists.innerHTML = DATA.checklists.filter(c => mainKeys.includes(c.key)).map(navTabHtml).join('');
   navLibrary.innerHTML = DATA.checklists.filter(c => libKeys.includes(c.key)).map(navTabHtml).join('');
@@ -325,7 +327,8 @@ function navigateTo(type, key) {
 function parseHash() {
   const h = (window.location.hash || '').replace(/^#\/?/, '');
   if (!h) return { type: 'dashboard', key: 'dashboard' };
-  if (h === 'guide' || h === 'guidances' || h === 'dashboard' || h === 'search') return { type: h, key: h };
+  const staticPages = ['guide', 'guidances', 'dashboard', 'search', 'libdash', 'flagged'];
+  if (staticPages.includes(h)) return { type: h, key: h };
   return { type: 'checklist', key: h };
 }
 
@@ -334,13 +337,16 @@ function renderTopbar() {
   const topbar = document.getElementById('topbar');
   const engCard = document.getElementById('engagementCard');
 
-  if (currentPage.type === 'guide' || currentPage.type === 'guidances' || currentPage.type === 'dashboard' || currentPage.type === 'search') {
-    const titles = { guide: 'User Guide & Tutorial', guidances: 'Internal Guidances (Reference)', dashboard: 'Dashboard', search: 'Search everywhere' };
+  const staticTypes = ['guide', 'guidances', 'dashboard', 'search', 'libdash', 'flagged'];
+  if (staticTypes.includes(currentPage.type)) {
+    const titles = { guide: 'User Guide & Tutorial', guidances: 'Internal Guidances (Reference)', dashboard: 'Dashboard', search: 'Search everywhere', libdash: 'Library Dashboard', flagged: 'Flagged Items' };
     const descs = {
       guide: 'How to use this checklist, how the data was sourced, and how to deploy or customize it.',
       guidances: 'Historical list of internal technical guidance notes referenced across the checklist. Read-only reference.',
       dashboard: 'Live overview across every checklist — completion, status mix, and the sections that most need attention.',
-      search: 'Find any line across every checklist and the procedure library at once, then jump straight to it.'
+      search: 'Find any line across every checklist and the procedure library at once, then jump straight to it.',
+      libdash: 'How the Procedure Library is being used on this engagement — selection progress by area, and assertion coverage of what\'s been selected so far.',
+      flagged: 'Every line, anywhere in the tool, that currently has a remark or is marked In Progress — a live follow-up list.'
     };
     topbar.innerHTML = `<div class="topbar-row1">
         <div><h1 class="page-title">${titles[currentPage.type]}</h1><p class="page-desc">${descs[currentPage.type]}</p></div>
@@ -520,7 +526,7 @@ function itemHtml(item, checklist) {
       <select class="status-select" data-action="status" data-item="${item.id}" data-status="${st.status}">
         ${STATUS_OPTIONS.map(o => `<option value="${o}" ${o===st.status?'selected':''}>${o}</option>`).join('')}
       </select>
-      <input type="text" class="remarks-input" placeholder="Remarks…" value="${escapeHtml(st.remarks)}" data-action="remarks" data-item="${item.id}">
+      <input type="text" class="remarks-input" placeholder="Remarks — what you did, or what's blocking it…" value="${escapeHtml(st.remarks)}" data-action="remarks" data-item="${item.id}">
     </div>
   </div>`;
 }
@@ -675,6 +681,114 @@ function donutSvg(counts, size = 120) {
   </svg>`;
 }
 
+/* ---------------- library dashboard ---------------- */
+function renderLibraryDashboard() {
+  const content = document.getElementById('content');
+  const libChecklists = LIB_KEYS.map(k => DATA.checklists.find(c => c.key === k)).filter(Boolean);
+
+  const statCards = libChecklists.map(c => {
+    const p = computeProgress(c);
+    return `<div class="stat-card"><div class="stat-num">${p.done}/${p.total}</div><div class="stat-label">${escapeHtml(c.title.replace('Procedure Library — ', ''))}</div></div>`;
+  });
+
+  const areaChecklist = DATA.checklists.find(c => c.key === 'lib_area');
+  const areaBars = areaChecklist ? checklistSections(areaChecklist).map(s => {
+    const done = s.items.filter(it => isResolved(getItemState(it))).length;
+    const pct = s.items.length ? Math.round(done / s.items.length * 100) : 0;
+    return `<div class="bar-row" data-nav-checklist="lib_area">
+      <span class="bar-label">${escapeHtml(s.label)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <span class="bar-pct">${done}/${s.items.length}</span>
+    </div>`;
+  }).join('') : '';
+
+  const riskChecklist = DATA.checklists.find(c => c.key === 'lib_risk');
+  const riskBars = riskChecklist ? checklistSections(riskChecklist).map(s => {
+    const done = s.items.filter(it => isResolved(getItemState(it))).length;
+    const pct = s.items.length ? Math.round(done / s.items.length * 100) : 0;
+    return `<div class="bar-row" data-nav-checklist="lib_risk">
+      <span class="bar-label">${escapeHtml(s.label)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <span class="bar-pct">${done}/${s.items.length}</span>
+    </div>`;
+  }).join('') : '';
+
+  const assertCounts = { C: 0, E: 0, A: 0, V: 0, P: 0 };
+  let selectedWithAssertions = 0;
+  libChecklists.forEach(c => allItems(c).forEach(it => {
+    const st = getItemState(it);
+    if (!isResolved(st)) return;
+    const a = getEffectiveAssertions(it);
+    if (!a) return;
+    selectedWithAssertions++;
+    ASSERT_KEYS.forEach(k => { if (a[k]) assertCounts[k]++; });
+  }));
+  const maxAssert = Math.max(1, ...Object.values(assertCounts));
+  const assertBars = ASSERT_KEYS.map(k => `
+    <div class="bar-row">
+      <span class="bar-label">${k} — ${ASSERT_LABELS[k]}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(assertCounts[k]/maxAssert*100)}%; background:var(--amber);"></div></div>
+      <span class="bar-pct">${assertCounts[k]}</span>
+    </div>`).join('');
+
+  content.innerHTML = `
+    <div class="dash-grid">${statCards.join('')}</div>
+    <div class="panel" style="margin-bottom:16px;">
+      <h3>Assertion coverage of selected procedures</h3>
+      <p style="font-size:12.5px; color:var(--muted); margin:-6px 0 14px;">${selectedWithAssertions ? `Across ${selectedWithAssertions} selected (Done/NA) library line${selectedWithAssertions===1?'':'s'}, tallied by which assertion each addresses.` : 'Nothing selected yet — tick items Done or NA in the Procedure Library to see assertion coverage build up here.'}</p>
+      ${assertBars}
+    </div>
+    <div class="dash-panels">
+      <div class="panel" style="max-height:420px; overflow-y:auto;">
+        <h3>Selection by FS Area</h3>
+        ${areaBars || '<p class="muted-note">No data.</p>'}
+      </div>
+      <div class="panel" style="max-height:420px; overflow-y:auto;">
+        <h3>Selection by Risk / Cycle</h3>
+        ${riskBars || '<p class="muted-note">No data.</p>'}
+      </div>
+    </div>
+  `;
+  content.querySelectorAll('[data-nav-checklist]').forEach(el => {
+    el.addEventListener('click', () => navigateTo('checklist', el.getAttribute('data-nav-checklist')));
+  });
+}
+
+/* ---------------- flagged items dashboard ---------------- */
+function renderFlaggedDashboard() {
+  const content = document.getElementById('content');
+  const flagged = [];
+  DATA.checklists.forEach(c => {
+    checklistSections(c).forEach(s => {
+      s.items.forEach(it => {
+        const st = getItemState(it);
+        const hasRemark = (st.remarks || '').trim().length > 0;
+        const inProgress = st.status === 'In Progress';
+        if (hasRemark || inProgress) flagged.push({ c, s, it, st });
+      });
+    });
+  });
+  if (!flagged.length) {
+    content.innerHTML = `<div class="empty-state"><h3>Nothing flagged yet</h3><p>Remarks and lines marked "In Progress" anywhere in the tool will show up here as a live follow-up list.</p></div>`;
+    return;
+  }
+  const rows = flagged.map(f => `
+    <div class="global-result" data-checklist="${f.c.key}" data-term="${escapeHtml(getEffectiveText(f.it).split(' ').slice(0,4).join(' '))}">
+      <div class="gr-path">${escapeHtml(f.c.title)} › ${escapeHtml(f.s.label)}
+        <span class="flag-status flag-status-${f.st.status.replace(/\s/g,'')}">${escapeHtml(f.st.status)}</span>
+      </div>
+      <div class="gr-text">${escapeHtml(getEffectiveText(f.it))}</div>
+      ${f.st.remarks ? `<div class="gr-remark">💬 ${escapeHtml(f.st.remarks)}</div>` : ''}
+    </div>`).join('');
+  content.innerHTML = `<div class="doc-page" style="padding:22px 26px;">
+    <p class="muted-note">${flagged.length} line${flagged.length===1?'':'s'} with a remark or marked In Progress.</p>
+    <div class="global-results">${rows}</div>
+  </div>`;
+  content.querySelectorAll('.global-result').forEach(el => {
+    el.addEventListener('click', () => jumpToItem(el.getAttribute('data-checklist'), el.getAttribute('data-term')));
+  });
+}
+
 /* ---------------- static pages ---------------- */
 function renderGlobalSearch() {
   const content = document.getElementById('content');
@@ -745,6 +859,12 @@ function renderGuide() {
     <h2>Dashboard</h2>
     <p>The <strong>Dashboard</strong> (the app's home page) gives a live, read-only overview across the audit-stage checklists and the PAF index: overall % complete, a completion bar per checklist, a donut chart of Open / In Progress / Done / NA, and a "needs attention" list of the sections furthest behind. Click any bar or list row to jump straight into that checklist. It updates instantly as you tick items off — nothing to refresh.</p>
 
+    <h2>Library Dashboard</h2>
+    <p>A dedicated dashboard for the Procedure Library: how many procedures are selected (Done/NA) in each of the four library views, a selection breakdown by FS area and by risk/cycle, and an <strong>assertion coverage</strong> chart — tallying, across everything you've selected so far, how many procedures address each of Completeness, Existence, Accuracy, Valuation, and Presentation. Useful for spotting an assertion nobody's covering yet.</p>
+
+    <h2>Flagged Items</h2>
+    <p>A live, cross-tool list of every line — in any checklist or the library — that currently has a <strong>remark</strong> or is marked <strong>In Progress</strong>. Click any entry to jump straight to it. Good as a standing "things to follow up" view without hunting through each checklist individually.</p>
+
     <h2>Search everywhere</h2>
     <p><strong>Search everywhere</strong> (Overview section, sidebar) searches every checklist and the whole Procedure Library at once — type two or more characters and click any result to jump straight to it, pre-filtered to your search term.</p>
 
@@ -785,6 +905,17 @@ function renderGuide() {
       <li><strong>Sections</strong> collapse and expand — click the section header, or use "Expand all / Collapse all" in the toolbar.</li>
       <li><strong>Search</strong> filters the current checklist's text, reference and tags. The <strong>status filter</strong> narrows to just Open items, for example.</li>
       <li>The five fields above the checklist (Client Name, F/S Period, etc.) are saved automatically and appear if you print or export.</li>
+    </ul>
+
+    <h2>Writing good remarks (for preparers)</h2>
+    <p>This ships as a blank template — no lines are pre-ticked and no sample notes are left behind. The <strong>Remarks</strong> box on each line is free text, but a few habits make it far more useful to whoever reviews after you:</p>
+    <ul>
+      <li><strong>Say what you did, not just that you did it.</strong> "Agreed to bank confirmation dated 12-Apr, no exceptions" tells a reviewer more than "Done".</li>
+      <li><strong>If it's Open or In Progress, say what's blocking it</strong> and who owns the next step — e.g. "Awaiting signed confirmation from client, requested 3-Jul, follow up with [name]".</li>
+      <li><strong>If you mark something NA, say why</strong> — e.g. "NA — entity has no borrowings this year" — so it doesn't read as skipped.</li>
+      <li><strong>Reference where the evidence lives</strong> if it's outside this tool — a workpaper name, folder, or file reference — since this checklist doesn't store attachments itself.</li>
+      <li><strong>Keep client-sensitive specifics appropriately brief</strong> — enough for an experienced reviewer to follow without re-performing the work, per the usual audit-documentation standard.</li>
+      <li>Anything you flag this way shows up automatically on the <strong>Flagged Items</strong> dashboard, so a consistent style there also makes that page more useful as a team follow-up list.</li>
     </ul>
 
     <h2>Saving your progress</h2>
@@ -1067,6 +1198,8 @@ function render() {
   else if (currentPage.type === 'guidances') renderGuidances();
   else if (currentPage.type === 'dashboard') renderDashboard();
   else if (currentPage.type === 'search') renderGlobalSearch();
+  else if (currentPage.type === 'libdash') renderLibraryDashboard();
+  else if (currentPage.type === 'flagged') renderFlaggedDashboard();
   else {
     const c = DATA.checklists.find(c => c.key === currentPage.key);
     renderChecklist(c);
