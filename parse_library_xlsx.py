@@ -1,159 +1,74 @@
-import openpyxl, json, datetime, re
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APT Audit Checklist</title>
+<meta name="description" content="Interactive online audit process checklist — planning, execution, procedures and closing formalities in one working tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%231B2A41%22/><text x=%2250%22 y=%2263%22 font-size=%2246%22 text-anchor=%22middle%22 fill=%22%23B9791F%22 font-family=%22Georgia,serif%22>A</text></svg>">
+</head>
+<body>
 
-SRC = '/mnt/user-data/uploads/APT_Library_procedures_V10Mar2026.xlsx'
-wb = openpyxl.load_workbook(SRC, data_only=True)
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-stamp">APT</div>
+    <h2>Enter password</h2>
+    <p>This audit checklist is protected. Enter the password to continue.</p>
+    <input type="password" id="lockInput" placeholder="Password" autocomplete="off" autofocus>
+    <button class="btn primary" id="lockSubmit">Unlock</button>
+    <p class="lock-error" id="lockError">Incorrect password — try again.</p>
+  </div>
+</div>
 
-def clean(v):
-    if v is None:
-        return ""
-    if isinstance(v, datetime.datetime):
-        return v.strftime("%d-%b-%Y")
-    s = str(v).replace("\xa0", " ").strip()
-    return s
+<div class="app" id="app" style="display:none;">
 
-def is_blank_str(v):
-    return not clean(v)
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="stamp">APT</div>
+      <h1>Audit Process<br>Checklist</h1>
+      <p id="firmName">M S K A &amp; Associates</p>
+    </div>
 
-_uid = {"n": 0}
-def nid(prefix):
-    _uid["n"] += 1
-    return f"{prefix}-{_uid['n']}"
+    <div class="nav-group-label">Overview</div>
+    <ul class="nav-list" id="navDashboard"><!-- injected --></ul>
 
-def assertions_str(row, start_idx):
-    labels = ['C', 'E', 'A', 'V', 'P']
-    marked = [labels[i] for i in range(5) if clean(row[start_idx + i]) == 'a']
-    return ", ".join(marked)
+    <div class="nav-group-label">Checklists</div>
+    <ul class="nav-list" id="navChecklists"><!-- injected --></ul>
 
-def fsa_clean(v):
-    s = clean(v)
-    return re.sub(r'\s*\n\s*', '; ', s)
+    <div class="nav-group-label">Procedure Library</div>
+    <ul class="nav-list" id="navLibrary"><!-- injected --></ul>
 
-# ---------- Library by FS Area (sheet: Dashboard) ----------
-def parse_lib_area():
-    ws = wb['Dashboard']
-    sections = []
-    cur = None
-    for r in ws.iter_rows(min_row=4, max_row=ws.max_row):
-        vals = [c.value for c in r]
-        area, fsitem = clean(vals[0]), clean(vals[1])
-        title, desc = clean(vals[3]), clean(vals[4])
-        if area or fsitem:
-            label = f"{area} · {fsitem}" if area else fsitem
-            cur = {"label": label, "items": []}
-            sections.append(cur)
-            continue
-        if not title or title.lower().startswith("select group"):
-            continue
-        if cur is None:
-            cur = {"label": "General", "items": []}
-            sections.append(cur)
-        meta = {}
-        fsa = fsa_clean(vals[5])
-        if fsa:
-            meta["FSA affected"] = fsa
-        asrt = assertions_str(vals, 6)
-        if asrt:
-            meta["Assertions"] = asrt
-        cur["items"].append({
-            "id": nid("liba"), "no": "", "tag": "", "text": title, "reference": desc, "meta": meta
-        })
-    sections = [s for s in sections if s["items"]]
-    return {
-        "key": "lib_area", "title": "Procedure Library — by FS Area",
-        "description": "APT Library of substantive audit procedures (SAP) and other substantive procedures (OSP), grouped by financial statement area. Reference and select the procedures relevant to this engagement; tailor wording to the client.",
-        "sections": sections
-    }
+    <div class="nav-group-label">Reference</div>
+    <ul class="nav-list" id="navReference"><!-- injected --></ul>
 
-# ---------- Library by Risk (sheet: SAP|OSP) ----------
-def parse_lib_risk(sheet, key, title, desc, header_row, data_start, has_same_flag):
-    ws = wb[sheet]
-    sections = {}
-    order = []
-    cur_area = "General"
-    cur_risk_ref, cur_risk_title, cur_risk_desc = "", "", ""
-    fsa_idx = 7 if has_same_flag else 6
-    for r in ws.iter_rows(min_row=data_start, max_row=ws.max_row):
-        vals = [c.value for c in r]
-        area = clean(vals[0])
-        risk_ref, risk_title, risk_desc = clean(vals[1]), clean(vals[2]), clean(vals[3])
-        sap_title, sap_desc = clean(vals[4]), clean(vals[5])
-        if area:
-            cur_area = area
-        if risk_ref or risk_title:
-            cur_risk_ref, cur_risk_title, cur_risk_desc = risk_ref, risk_title, risk_desc
-        if not sap_title:
-            continue
-        if cur_area not in sections:
-            sections[cur_area] = {"label": cur_area, "items": []}
-            order.append(cur_area)
-        ref_parts = []
-        if cur_risk_title:
-            ref_parts.append(f"Risk: {cur_risk_title}" + (f" — {cur_risk_desc}" if cur_risk_desc and cur_risk_desc != cur_risk_title else ""))
-        if sap_desc:
-            ref_parts.append(sap_desc)
-        meta = {}
-        fsa = fsa_clean(vals[fsa_idx]) if len(vals) > fsa_idx else ""
-        if fsa:
-            meta["FSA affected"] = fsa
-        asrt = assertions_str(vals, fsa_idx + 1) if len(vals) > fsa_idx + 5 else ""
-        if asrt:
-            meta["Assertions"] = asrt
-        sections[cur_area]["items"].append({
-            "id": nid(key), "no": "", "tag": (f"Risk #{cur_risk_ref}" if cur_risk_ref and cur_risk_ref != "Residual Risk" else cur_risk_ref),
-            "text": sap_title, "reference": "\n\n".join(ref_parts), "meta": meta
-        })
-    return {"key": key, "title": title, "description": desc, "sections": [sections[a] for a in order]}
+    <div class="nav-group-label">Help</div>
+    <ul class="nav-list" id="navHelp"><!-- injected --></ul>
 
-# ---------- Opening Balance Testing (sheet: SAP|OSP (OBT)) ----------
-def parse_lib_obt():
-    ws = wb['SAP|OSP (OBT)']
-    sections = {}
-    order = []
-    for r in ws.iter_rows(min_row=6, max_row=ws.max_row):
-        vals = [c.value for c in r]
-        typ, title, desc, fsa = clean(vals[1]), clean(vals[2]), clean(vals[3]), fsa_clean(vals[4])
-        if not title:
-            continue
-        label = typ or "General"
-        if label not in sections:
-            sections[label] = {"label": label, "items": []}
-            order.append(label)
-        meta = {}
-        if fsa:
-            meta["FSA affected"] = fsa
-        asrt = assertions_str(vals, 5)
-        if asrt:
-            meta["Assertions"] = asrt
-        sections[label]["items"].append({
-            "id": nid("libobt"), "no": "", "tag": "", "text": title, "reference": desc, "meta": meta
-        })
-    return {
-        "key": "lib_obt", "title": "Procedure Library — Opening Balance Testing",
-        "description": "SAP/OSP procedures specific to testing opening balances — first-time engagements and IND AS / IFRS transition testing.",
-        "sections": [sections[a] for a in order]
-    }
+    <div class="sidebar-foot">
+      <button id="btnSaveNow">💾 Save now</button>
+      <div class="save-status" id="saveStatus">Not saved yet</div>
+      <button id="btnTutorial">▶ Replay tutorial</button>
+      <button id="btnExport">⭳ Export progress (.json)</button>
+      <button id="btnImport">⭱ Import progress</button>
+      <button id="btnReset" style="border-color:#A83F32; color:#F3D9D3;">⟲ Reset all progress</button>
+      <input type="file" id="fileImport" accept="application/json" style="display:none">
+    </div>
+  </aside>
 
-lib_area = parse_lib_area()
-lib_risk = parse_lib_risk('SAP|OSP', 'lib_risk', 'Procedure Library — by Risk',
-                          "APT Library procedures mapped to the specific risk they address, grouped by financial statement / business cycle area.",
-                          2, 4, has_same_flag=True)
-lib_residual = parse_lib_risk('SAP|OSP (Residual)', 'lib_residual', 'Procedure Library — Residual Risks',
-                              "Procedures addressing other, engagement-specific ('residual') risks that the engagement team defines per client.",
-                              6, 8, has_same_flag=False)
-lib_obt = parse_lib_obt()
+  <main class="main">
+    <div class="topbar" id="topbar"><!-- injected --></div>
+    <div class="engagement-card" id="engagementCard" style="display:none;"><!-- injected --></div>
+    <div class="content" id="content"><!-- injected --></div>
+  </main>
 
-with open('/home/claude/site/data.json') as f:
-    data = json.load(f)
+</div>
 
-existing_keys = {c["key"] for c in data["checklists"]}
-for c in [lib_area, lib_risk, lib_residual, lib_obt]:
-    if c["key"] in existing_keys:
-        data["checklists"] = [x for x in data["checklists"] if x["key"] != c["key"]]
-    data["checklists"].append(c)
+<div class="toast" id="toast"></div>
 
-with open('/home/claude/site/data.json', 'w') as f:
-    json.dump(data, f, ensure_ascii=False, indent=1)
-
-for c in [lib_area, lib_risk, lib_residual, lib_obt]:
-    n = sum(len(s["items"]) for s in c["sections"])
-    print(c["key"], c["title"], "sections:", len(c["sections"]), "items:", n)
+<script src="app.js"></script>
+</body>
+</html>
