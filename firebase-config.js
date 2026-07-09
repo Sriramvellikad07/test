@@ -2,12 +2,11 @@
 // Swap these values for your own Firebase project if you fork this app —
 // see README.md for the setup steps (Auth + Firestore + optional Analytics).
 export const firebaseConfig = {
-  apiKey: "AIzaSyBDa07ahJxpwU1jQW4evdPtBOGTDO3h2nM",
-  authDomain: "eugia-pharma-specialities.firebaseapp.com",
-  databaseURL: "https://eugia-pharma-specialities-default-rtdb.firebaseio.com",
-  projectId: "eugia-pharma-specialities",
-  storageBucket: "eugia-pharma-specialities.firebasestorage.app",
-  messagingSenderId: "869418115918",
-  appId: "1:869418115918:web:9e7edf82bb466746dd741f",
-  measurementId: "G-GMFTZ4C63B"
+  apiKey: "AIzaSyBWVg8cx6idT4YZYIcinFbvIjvEyJykbqk",
+  authDomain: "eugia-pharma-specialities-2.firebaseapp.com",
+  projectId: "eugia-pharma-specialities-2",
+  storageBucket: "eugia-pharma-specialities-2.firebasestorage.app",
+  messagingSenderId: "1068279053524",
+  appId: "1:1068279053524:web:4005750d3839335ea18f41",
+  measurementId: "G-422JB8F1VK"
 };
