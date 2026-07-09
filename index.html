@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APT Audit Checklist</title>
-<meta name="description" content="Interactive online audit process checklist — planning, execution, procedures and closing formalities in one working tool.">
+<meta name="description" content="Interactive online audit process checklist and procedure library — planning, execution, procedures and closing formalities in one shared, live-synced tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -13,14 +13,33 @@
 </head>
 <body>
 
-<div class="lock-screen" id="lockScreen">
-  <div class="lock-card">
+<div class="gate-screen" id="authScreen">
+  <div class="gate-card">
     <div class="lock-stamp">APT</div>
-    <h2>Enter password</h2>
-    <p>This audit checklist is protected. Enter the password to continue.</p>
-    <input type="password" id="lockInput" placeholder="Password" autocomplete="off" autofocus>
-    <button class="btn primary" id="lockSubmit">Unlock</button>
-    <p class="lock-error" id="lockError">Incorrect password — try again.</p>
+    <h2 id="authTitle">Sign in</h2>
+    <p id="authSubtitle">Sign in with your firm email — everyone on the engagement team sees the same live checklist.</p>
+    <form id="authForm">
+      <input type="text" id="authName" placeholder="Full name" autocomplete="name" style="display:none">
+      <input type="email" id="authEmail" placeholder="Work email" autocomplete="username" required>
+      <input type="password" id="authPassword" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit" class="btn primary" id="authSubmit">Sign in</button>
+    </form>
+    <p class="gate-error" id="authError"></p>
+    <div class="auth-switch">
+      <button type="button" id="authToggleMode">Need an account? Sign up</button>
+      <button type="button" id="authForgot">Forgot password?</button>
+    </div>
+  </div>
+</div>
+
+<div class="gate-screen" id="engagementGate" style="display:none;">
+  <div class="gate-card gate-card-wide">
+    <div class="lock-stamp">APT</div>
+    <h2>Choose an engagement</h2>
+    <p>Pick the client you're working on. Every signed-in teammate sees the same live list and the same progress.</p>
+    <div id="engagementList" class="engagement-list"></div>
+    <button class="btn primary" id="btnNewEngagement" style="width:100%; margin-top:6px;">+ New engagement</button>
+    <button class="btn ghost" id="btnSignOutGate" style="width:100%; margin-top:8px;">Sign out</button>
   </div>
 </div>
 
@@ -32,6 +51,12 @@
       <h1>Audit Process<br>Checklist</h1>
       <p id="firmName">M S K A &amp; Associates</p>
     </div>
+
+    <button class="engagement-switcher" id="engagementSwitcher" title="Switch engagement">
+      <span class="eng-switcher-label">Engagement</span>
+      <span class="eng-switcher-name" id="engSwitcherName">—</span>
+      <span class="eng-switcher-go">Switch ›</span>
+    </button>
 
     <div class="nav-group-label">Overview</div>
     <ul class="nav-list" id="navDashboard"><!-- injected --></ul>
@@ -49,13 +74,14 @@
     <ul class="nav-list" id="navHelp"><!-- injected --></ul>
 
     <div class="sidebar-foot">
-      <button id="btnSaveNow">💾 Save now</button>
-      <div class="save-status" id="saveStatus">Not saved yet</div>
+      <div class="account-row" id="accountRow"><!-- injected: signed in as --></div>
+      <div class="save-status" id="saveStatus">●  Synced</div>
       <button id="btnTutorial">▶ Replay tutorial</button>
       <button id="btnExport">⭳ Export progress (.json)</button>
       <button id="btnImport">⭱ Import progress</button>
-      <button id="btnReset" style="border-color:#A83F32; color:#F3D9D3;">⟲ Reset all progress</button>
+      <button id="btnReset" style="border-color:#A83F32; color:#F3D9D3;">⟲ Reset this engagement</button>
       <input type="file" id="fileImport" accept="application/json" style="display:none">
+      <button id="btnSignOut">Sign out</button>
     </div>
   </aside>
 
@@ -69,6 +95,6 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
