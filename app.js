@@ -253,14 +253,36 @@ function localToggleHidden(key, itemId, hidden) {
   cs.hidden = Object.assign({}, cs.hidden);
   if (hidden) cs.hidden[itemId] = true; else delete cs.hidden[itemId];
 }
-const debouncedRemarks = {};
+const pendingRemarksWrites = {}; // tk -> { timer, flush }
 function scheduleRemarksWrite(key, itemId, val) {
   const tk = key + ':' + itemId;
-  clearTimeout(debouncedRemarks[tk]);
-  debouncedRemarks[tk] = setTimeout(() => {
+  if (pendingRemarksWrites[tk]) clearTimeout(pendingRemarksWrites[tk].timer);
+  const flush = () => {
+    delete pendingRemarksWrites[tk];
     setItemField(STATE.engagementId, key, itemId, { remarks: val });
     noteWrite();
-  }, 550);
+  };
+  pendingRemarksWrites[tk] = { timer: setTimeout(flush, 550), flush };
+}
+function flushPendingWrites() {
+  Object.values(pendingRemarksWrites).forEach(p => { clearTimeout(p.timer); p.flush(); });
+}
+
+/* ---------------- manual "sync now": flush pending edits + confirm round-trip ---------------- */
+async function syncNow() {
+  flushPendingWrites();
+  clearTimeout(syncResetTimer);
+  const pill = document.getElementById('saveStatus');
+  if (pill) { pill.textContent = '● Syncing…'; pill.className = 'sync-pill syncing'; }
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 4000));
+  try {
+    await Promise.race([updateEngagementFields(STATE.engagementId, {}), timeout]);
+    if (pill) { pill.textContent = '● Synced'; pill.className = 'sync-pill'; }
+    toast('Synced');
+  } catch {
+    if (pill) { pill.textContent = '● Offline — will retry'; pill.className = 'sync-pill offline'; }
+    toast('No connection right now — your edits are saved locally and will sync once you’re back online.');
+  }
 }
 
 /* ---------------- routing ---------------- */
@@ -1205,6 +1227,7 @@ function bindAppShellOnce() {
     STATE.engagementId = null;
     showScreen('engagementGate');
   });
+  document.getElementById('btnSyncNow').addEventListener('click', syncNow);
   const content = document.getElementById('content');
   content.addEventListener('click', onContentClick);
   content.addEventListener('change', onContentChange);

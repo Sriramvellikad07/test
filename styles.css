@@ -177,9 +177,16 @@ a { color: var(--accent); }
 .rail-link .badge.warn { background: var(--st-query-bg); color: var(--st-query); }
 
 .rail-foot { padding: 10px 14px 14px; border-top: 1px solid var(--border-soft); }
-.sync-pill { font-size: 11px; color: var(--st-done); font-weight: 700; margin-bottom: 8px; }
+.sync-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sync-pill { font-size: 11px; color: var(--st-done); font-weight: 700; }
 .sync-pill.syncing { color: var(--st-progress); }
 .sync-pill.offline { color: var(--st-query); }
+.sync-now-btn {
+  font-size: 10.5px; font-weight: 700; color: var(--ink-soft); background: var(--surface-alt);
+  border: 1px solid var(--border); border-radius: 20px; padding: 3px 9px; cursor: pointer;
+}
+.sync-now-btn:hover { border-color: var(--accent); color: var(--accent); }
+.sync-now-btn:active { transform: translateY(1px); }
 .account-row { display: flex; align-items: center; gap: 8px; }
 .account-avatar {
   width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
