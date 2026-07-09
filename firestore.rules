@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Firestore security rules for the APT Audit Checklist.
+//
+// Trust model: any signed-in account belonging to the firm's email domain can
+// read and write every engagement. There is no per-engagement or per-role
+// permission — this mirrors an internal shared workbook, not a multi-tenant
+// product. If that's not what you want, tighten isTeamMember() below (e.g.
+// check a per-user allowlist document instead of a domain suffix).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Anyone who signs up with an @mska.in email can read/write all
+    // engagement data.
+    function isTeamMember() {
+      return signedIn() && request.auth.token.email.matches('.*@mska[.]in$');
+    }
+
+    match /engagements/{engagementId} {
+      allow read, write: if isTeamMember();
+
+      match /{document=**} {
+        allow read, write: if isTeamMember();
+      }
+    }
+  }
+}
