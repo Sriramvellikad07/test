@@ -306,6 +306,10 @@ function railNavHtml() {
   return html;
 }
 function renderRail() { document.getElementById('railNav').innerHTML = railNavHtml(); }
+function renderEngagementBrand() {
+  const eng = STATE.engagement || {};
+  document.getElementById('engSwitcherName').textContent = eng.clientName || 'Untitled engagement';
+}
 
 /* ---------------- stage bar (breadcrumb + engagement chips) ---------------- */
 function breadcrumbHtml() {
@@ -839,6 +843,7 @@ function render() {
   if (!STATE.engagementId) return;
   renderRail();
   renderStageBar();
+  renderEngagementBrand();
   const el = document.getElementById('content');
   const r = STATE.route;
   if (r.page === 'phase') el.innerHTML = phaseHtml(r.phase);
@@ -1204,6 +1209,9 @@ function bindAppShellOnce() {
   content.addEventListener('click', onContentClick);
   content.addEventListener('change', onContentChange);
   content.addEventListener('input', onContentInput);
+  // Rail nav links (Overview / phases / library / coverage / etc.) live
+  // outside #content, but share the same data-act="goto" handling.
+  document.getElementById('rail').addEventListener('click', onContentClick);
 }
 
 /* ================================================================
