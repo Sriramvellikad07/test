@@ -962,6 +962,9 @@ firebase use --add        # pick or create a project
 firebase deploy --only hosting</code></pre>
     <p>Firebase prints your live URL (<code>https://&lt;project-id&gt;.web.app</code>) when it finishes. Re-run <code>firebase deploy --only hosting</code> any time you change the files. The free Spark plan covers a static site like this one.</p>
 
+    <h3>Option D — auto-updating from GitHub (push = live update)</h3>
+    <p>Simplest: push this folder to a GitHub repo, then <strong>Settings → Pages → Deploy from a branch → main /root</strong>. Every future push updates the site automatically, no workflow file needed. A ready-made GitHub Actions workflow for auto-deploying to Firebase instead is also included at <code>.github/workflows/firebase-deploy.yml</code> — see the README for the two secrets/values it needs. Delete that file if you're using GitHub Pages instead so it doesn't show as a failing check.</p>
+
     <h2>Tailoring it to a specific client</h2>
     <p>The checklist content lives entirely in <code>data.json</code> in plain, readable JSON — one object per checklist, each with <code>sections</code> and <code>items</code>. Per the original workbook's own instructions, "all the mentioned points and procedures in the checklist can be tailored as specific to the client." To adjust:</p>
     <ul>
