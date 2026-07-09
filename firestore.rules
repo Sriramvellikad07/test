@@ -14,10 +14,10 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // CHANGE THIS to your firm's email domain before deploying. Anyone who
-    // signs up with a matching email can read/write all engagement data.
+    // Anyone who signs up with an @mska.in email can read/write all
+    // engagement data.
     function isTeamMember() {
-      return signedIn() && request.auth.token.email.matches('.*@yourfirm[.]com$');
+      return signedIn() && request.auth.token.email.matches('.*@mska[.]in$');
     }
 
     match /engagements/{engagementId} {

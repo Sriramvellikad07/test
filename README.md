@@ -69,9 +69,10 @@ turned on.
    config object it gives you into `firebase-config.js` in this repo (it's
    already pre-filled here with this project's config — replace it if you fork
    this app for a different Firebase project).
-5. **Edit `firestore.rules`**: change `@yourfirm[.]com` to your actual firm's
-   email domain (or replace the whole `isTeamMember()` check with your own
-   access rule, e.g. a per-user allowlist document). Then deploy the rules:
+5. **`firestore.rules`** already gates access to `@mska.in` — change it if you
+   fork this for a different firm (or replace the whole `isTeamMember()` check
+   with your own access rule, e.g. a per-user allowlist document). Deploy the
+   rules after any change:
    ```bash
    npm install -g firebase-tools   # one-time
    firebase login
