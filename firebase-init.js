@@ -1,25 +1,26 @@
 /* ============================================================
-   Firebase wiring — Auth + Firestore, loaded as a native ES module
-   straight from Google's CDN. No npm, no bundler, no build step:
-   this file (and app.js, which imports it) is served exactly as
-   written, from any static host.
+   Firebase wiring — Auth + Firestore (+ optional Analytics), loaded
+   as native ES modules straight from Google's CDN. No npm, no
+   bundler, no build step: this file (and app.js, which imports it)
+   is served exactly as written, from any static host.
 
    Auto-connects to the local Firebase Emulator Suite when the page
    is served from localhost/127.0.0.1, so `firebase emulators:start`
    + a static server gives you a fully working offline dev/test loop
-   without touching a real project.
+   without touching the real project.
    ============================================================ */
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import { getAnalytics, isSupported as analyticsIsSupported } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
 import {
   getAuth, connectAuthEmulator, onAuthStateChanged,
   createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile,
   signOut, sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 import {
   initializeFirestore, connectFirestoreEmulator, persistentLocalCache, persistentMultipleTabManager,
   doc, setDoc, updateDoc, deleteField, getDoc,
   collection, addDoc, onSnapshot, query, orderBy, limit, serverTimestamp, arrayUnion
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const isLocalDev = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -33,6 +34,11 @@ const db = initializeFirestore(app, {
 if (isLocalDev) {
   connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
   connectFirestoreEmulator(db, "127.0.0.1", 8080);
+} else {
+  // Analytics needs real network + a real measurementId; skip entirely under
+  // the emulator/local dev loop, and skip silently in environments where
+  // it isn't supported (no cookies, bots, some in-app browsers).
+  analyticsIsSupported().then(ok => { if (ok) getAnalytics(app); }).catch(() => {});
 }
 
 /* ---------------- auth ---------------- */
@@ -84,8 +90,8 @@ export function watchEngagement(engagementId, cb) {
 /* ---------------- per-checklist synced state ----------------
    One document per checklist key inside an engagement, e.g.
    engagements/{id}/checklistState/planning. Holds item states,
-   hidden rows, and any custom sections/columns/items added for
-   that engagement. */
+   hidden rows, custom sections/columns/items, and the phase-level
+   sign-off record for that checklist. */
 function checklistRef(engagementId, checklistKey) {
   return doc(db, "engagements", engagementId, "checklistState", checklistKey);
 }
@@ -97,7 +103,7 @@ export function watchChecklistState(engagementId, checklistKey, cb) {
 }
 
 export function emptyChecklistState() {
-  return { items: {}, hidden: {}, customItems: {}, customSections: [], customColumns: [] };
+  return { items: {}, hidden: {}, customItems: {}, customSections: [], customColumns: [], signoff: {} };
 }
 
 function patchChecklist(engagementId, checklistKey, partial) {
@@ -116,6 +122,10 @@ export function setItemField(engagementId, checklistKey, itemId, patch) {
 
 export function hideItem(engagementId, checklistKey, itemId) {
   return patchChecklist(engagementId, checklistKey, { hidden: { [itemId]: true } });
+}
+
+export function unhideItem(engagementId, checklistKey, itemId) {
+  return patchChecklist(engagementId, checklistKey, { hidden: { [itemId]: deleteField() } });
 }
 
 export async function clearHidden(engagementId, checklistKey) {
@@ -173,6 +183,37 @@ export function bulkSetStatus(engagementId, checklistKey, itemIds, status) {
     items[id] = { status, updatedBy: user ? user.uid : null, updatedByName: user ? user.displayName : null, updatedAt: serverTimestamp() };
   });
   return patchChecklist(engagementId, checklistKey, { items });
+}
+
+/* ---------------- phase sign-off (Preparer / Reviewer / EQCR) ----------------
+   Each checklist (audit phase) carries its own three-stage sign-off record,
+   independent of individual item statuses — this models the firm's actual
+   review chain rather than a single "done" flag. */
+export function setSignoff(engagementId, checklistKey, role, signed) {
+  const user = currentUser();
+  const entry = signed
+    ? { by: user ? user.uid : null, byName: user ? (user.displayName || user.email) : null, at: serverTimestamp() }
+    : deleteField();
+  return patchChecklist(engagementId, checklistKey, { signoff: { [role]: entry } });
+}
+
+/* ---------------- procedure library → engagement linking ----------------
+   Copies a reference procedure from the library into a live checklist as a
+   custom item, carrying its assertions/FS-area metadata along so coverage
+   calculations keep working on the copy. */
+export function linkLibraryProcedure(engagementId, checklistKey, sectionKey, libraryItem, sourceSectionLabel, sourceLibraryKey) {
+  return addCustomItem(engagementId, checklistKey, sectionKey, {
+    id: `linked-${libraryItem.id}-${Date.now()}`,
+    no: "",
+    tag: "",
+    text: libraryItem.text,
+    reference: libraryItem.reference || "",
+    meta: libraryItem.meta || {},
+    assertions: libraryItem.assertions || null,
+    sourceLibraryId: libraryItem.id,
+    sourceLibraryKey: sourceLibraryKey || null,
+    sourceSectionLabel: sourceSectionLabel || null
+  });
 }
 
 /* ---------------- activity feed ---------------- */

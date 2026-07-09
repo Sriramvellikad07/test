@@ -1,21 +1,13 @@
-/* ============================================================
-   Firebase project configuration — FILL THIS IN.
-
-   Firebase Console → your project → ⚙ Project settings → General
-   → "Your apps" → Web app → SDK setup and configuration → Config.
-
-   This object is not a secret. Firebase web API keys only identify
-   which project a request belongs to — they don't grant access by
-   themselves. Actual access control lives in firestore.rules (who can
-   read/write) and Firebase Authentication (who can sign in). See the
-   README for full setup steps, including the one line you must edit
-   in firestore.rules before this is safe to put on the public internet.
-   ============================================================ */
+// Firebase project config for this engagement workspace.
+// Swap these values for your own Firebase project if you fork this app —
+// see README.md for the setup steps (Auth + Firestore + optional Analytics).
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBDa07ahJxpwU1jQW4evdPtBOGTDO3h2nM",
+  authDomain: "eugia-pharma-specialities.firebaseapp.com",
+  databaseURL: "https://eugia-pharma-specialities-default-rtdb.firebaseio.com",
+  projectId: "eugia-pharma-specialities",
+  storageBucket: "eugia-pharma-specialities.firebasestorage.app",
+  messagingSenderId: "869418115918",
+  appId: "1:869418115918:web:9e7edf82bb466746dd741f",
+  measurementId: "G-GMFTZ4C63B"
 };

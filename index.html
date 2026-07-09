@@ -3,97 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APT Audit Checklist</title>
-<meta name="description" content="Interactive online audit process checklist and procedure library — planning, execution, procedures and closing formalities in one shared, live-synced tool.">
+<title>Audit Workspace — APT Checklist &amp; Procedure Library</title>
+<meta name="description" content="Shared, live-synced audit workspace covering the full engagement lifecycle: pre-engagement, planning, execution, completion, the FS-area/risk procedure library, assertion coverage, sign-offs and open queries.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%231B2A41%22/><text x=%2250%22 y=%2263%22 font-size=%2246%22 text-anchor=%22middle%22 fill=%22%23B9791F%22 font-family=%22Georgia,serif%22>A</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230F5C4E%22/><path d=%22M27 52 L43 68 L74 33%22 stroke=%22%23F2C94C%22 stroke-width=%229%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
 </head>
 <body>
 
-<div class="gate-screen" id="authScreen">
-  <div class="gate-card">
-    <div class="lock-stamp">APT</div>
-    <h2 id="authTitle">Sign in</h2>
-    <p id="authSubtitle">Sign in with your firm email — everyone on the engagement team sees the same live checklist.</p>
+<!-- ============ AUTH ============ -->
+<div class="screen" id="authScreen">
+  <div class="auth-panel">
+    <div class="auth-mark">AW</div>
+    <h1 id="authHeading">Sign in to Audit Workspace</h1>
+    <p class="auth-sub" id="authSub">One shared file per engagement — everyone on the team sees the same live checklist, sign-offs and queries.</p>
     <form id="authForm">
-      <input type="text" id="authName" placeholder="Full name" autocomplete="name" style="display:none">
-      <input type="email" id="authEmail" placeholder="Work email" autocomplete="username" required>
-      <input type="password" id="authPassword" placeholder="Password" autocomplete="current-password" required>
-      <button type="submit" class="btn primary" id="authSubmit">Sign in</button>
+      <label class="field-label" id="authNameWrap" style="display:none">
+        Full name
+        <input type="text" id="authName" autocomplete="name" placeholder="e.g. Priya Sharma">
+      </label>
+      <label class="field-label">
+        Work email
+        <input type="email" id="authEmail" autocomplete="username" required placeholder="you@firm.com">
+      </label>
+      <label class="field-label">
+        Password
+        <input type="password" id="authPassword" autocomplete="current-password" required placeholder="••••••••">
+      </label>
+      <button type="submit" class="btn primary btn-block" id="authSubmit">Sign in</button>
     </form>
-    <p class="gate-error" id="authError"></p>
-    <div class="auth-switch">
-      <button type="button" id="authToggleMode">Need an account? Sign up</button>
-      <button type="button" id="authForgot">Forgot password?</button>
+    <p class="auth-error" id="authError"></p>
+    <div class="auth-links">
+      <button type="button" class="link-btn" id="authToggleMode">Need an account? Create one</button>
+      <button type="button" class="link-btn" id="authForgot">Forgot password?</button>
     </div>
   </div>
 </div>
 
-<div class="gate-screen" id="engagementGate" style="display:none;">
-  <div class="gate-card gate-card-wide">
-    <div class="lock-stamp">APT</div>
-    <h2>Choose an engagement</h2>
-    <p>Pick the client you're working on. Every signed-in teammate sees the same live list and the same progress.</p>
+<!-- ============ ENGAGEMENT PICKER ============ -->
+<div class="screen" id="engagementGate" style="display:none;">
+  <div class="auth-panel auth-panel-wide">
+    <div class="auth-mark">AW</div>
+    <h1>Open an engagement</h1>
+    <p class="auth-sub">Pick the client file you're working on. Every teammate signed in sees the same live data.</p>
     <div id="engagementList" class="engagement-list"></div>
-    <button class="btn primary" id="btnNewEngagement" style="width:100%; margin-top:6px;">+ New engagement</button>
-    <button class="btn ghost" id="btnSignOutGate" style="width:100%; margin-top:8px;">Sign out</button>
+    <div id="newEngagementForm" style="display:none; margin-top:14px;">
+      <label class="field-label">Client name
+        <input type="text" id="neClient" placeholder="e.g. Acme Industries Pvt Ltd">
+      </label>
+      <label class="field-label">Financial statement period
+        <input type="text" id="neFsPeriod" placeholder="e.g. FY 2025-26">
+      </label>
+      <label class="field-label">Industry (optional)
+        <input type="text" id="neIndustry" placeholder="e.g. Pharmaceuticals">
+      </label>
+      <button class="btn primary btn-block" id="btnCreateEngagement">Create engagement</button>
+      <button type="button" class="link-btn" id="btnCancelNewEngagement">Cancel</button>
+    </div>
+    <button class="btn primary btn-block" id="btnNewEngagement" style="margin-top:14px;">+ New engagement</button>
+    <button class="link-btn" id="btnSignOutGate" style="margin-top:10px;">Sign out</button>
   </div>
 </div>
 
-<div class="app" id="app" style="display:none;">
+<!-- ============ APP SHELL ============ -->
+<div class="shell" id="app" style="display:none;">
 
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="stamp">APT</div>
-      <h1>Audit Process<br>Checklist</h1>
-      <p id="firmName">M S K A &amp; Associates</p>
-    </div>
-
-    <button class="engagement-switcher" id="engagementSwitcher" title="Switch engagement">
-      <span class="eng-switcher-label">Engagement</span>
-      <span class="eng-switcher-name" id="engSwitcherName">—</span>
-      <span class="eng-switcher-go">Switch ›</span>
+  <nav class="rail" id="rail">
+    <button class="rail-brand" id="engagementSwitcher" title="Switch engagement">
+      <span class="rail-mark">AW</span>
+      <span class="rail-eng-name" id="engSwitcherName">—</span>
+      <span class="rail-eng-sub">Switch engagement ›</span>
     </button>
-
-    <div class="nav-group-label">Overview</div>
-    <ul class="nav-list" id="navDashboard"><!-- injected --></ul>
-
-    <div class="nav-group-label">Checklists</div>
-    <ul class="nav-list" id="navChecklists"><!-- injected --></ul>
-
-    <div class="nav-group-label">Procedure Library</div>
-    <ul class="nav-list" id="navLibrary"><!-- injected --></ul>
-
-    <div class="nav-group-label">Reference</div>
-    <ul class="nav-list" id="navReference"><!-- injected --></ul>
-
-    <div class="nav-group-label">Help</div>
-    <ul class="nav-list" id="navHelp"><!-- injected --></ul>
-
-    <div class="sidebar-foot">
-      <div class="account-row" id="accountRow"><!-- injected: signed in as --></div>
-      <div class="save-status" id="saveStatus">●  Synced</div>
-      <button id="btnTutorial">▶ Replay tutorial</button>
-      <button id="btnExport">⭳ Export progress (.json)</button>
-      <button id="btnImport">⭱ Import progress</button>
-      <button id="btnReset" style="border-color:#A83F32; color:#F3D9D3;">⟲ Reset this engagement</button>
-      <input type="file" id="fileImport" accept="application/json" style="display:none">
-      <button id="btnSignOut">Sign out</button>
+    <ul class="rail-nav" id="railNav"><!-- injected --></ul>
+    <div class="rail-foot">
+      <div class="sync-pill" id="saveStatus">● Synced</div>
+      <div class="account-row" id="accountRow"><!-- injected --></div>
     </div>
-  </aside>
+  </nav>
 
-  <main class="main">
-    <div class="topbar" id="topbar"><!-- injected --></div>
-    <div class="engagement-card" id="engagementCard" style="display:none;"><!-- injected --></div>
-    <div class="content" id="content"><!-- injected --></div>
+  <main class="stage">
+    <header class="stage-bar" id="stageBar"><!-- injected: breadcrumb + engagement/materiality chips + search --></header>
+    <div class="stage-content" id="content"><!-- injected --></div>
   </main>
 
 </div>
 
 <div class="toast" id="toast"></div>
+<input type="file" id="fileImport" accept="application/json" style="display:none">
 
 <script type="module" src="app.js"></script>
 </body>
